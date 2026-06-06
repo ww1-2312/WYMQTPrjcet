@@ -1,0 +1,16 @@
+# 编译输出
+x64/
+Debug/
+Release/
+build*/
+
+# IDE 配置
+.vs/
+*.user
+*.autosave
+*.suo
+
+# Qt 临时文件
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
