@@ -20,5 +20,14 @@
 2. 或用 Visual Studio 打开 `01_Timer/Timer.vcxproj`
 3. 构建并运行
 
+## 串口监视器
+### 功能
+- 通过QSerialPort实现串口的设置
+- 发送数据和接收数据
+
+### 技术栈
+- Qt 6.11
+- C++
+
 ## 许可证
 MIT
