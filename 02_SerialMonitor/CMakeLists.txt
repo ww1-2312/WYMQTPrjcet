@@ -9,20 +9,24 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+find_package(Qt6 REQUIRED COMPONENTS SerialPort)
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
 
 set(PROJECT_SOURCES
         main.cpp
-        serialmonitor.cpp
-        serialmonitor.h
-        serialmonitor.ui
+        view/serialmonitor.cpp
+        view/serialmonitor.h
+        view/serialmonitor.ui
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(SerialMonitor
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
+        controller/serialmonitorcontroller.h controller/serialmonitorcontroller.cpp
+        service/serialmonitorservice.h service/serialmonitorservice.cpp
+        commom/portSet.h commom/portSet.cpp
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET SerialMonitor APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
@@ -42,6 +46,7 @@ else()
     endif()
 endif()
 
+target_link_libraries(SerialMonitor PRIVATE Qt6::SerialPort)
 target_link_libraries(SerialMonitor PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
